@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Султан Крафт — Шаурма в Минске</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:   #0A0A0A;
+    --card:    #141414;
+    --border:  #2A2A2A;
+    --cream:   #F5F0E8;
+    --muted:   #888;
+    --copper:  #C8702A;
+    --copper2: #E8892F;
+    --white:   #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--copper); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s ease, padding 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    padding: 16px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--copper); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(200,112,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200,112,42,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-rating-bg {
+    position: absolute;
+    top: 50%;
+    right: -2%;
+    transform: translateY(-55%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(200px, 28vw, 420px);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(200,112,42,0.12);
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 120px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--copper);
+  }
+
+  .hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-desc {
+    max-width: 400px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-stat { text-align: right; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--copper);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--copper);
+    color: var(--black);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover {
+    background: var(--copper2);
+    transform: translateY(-2px);
+  }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .scroll-line {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 1.4s forwards;
+  }
+  .scroll-line span {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--border);
+  }
+  .scroll-line-bar {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--copper), transparent);
+    animation: scrollPulse 2s 1.4s infinite;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 120px 48px; }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .section-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--copper);
+    margin-bottom: 48px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .about-text p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 16px;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-right { display: flex; flex-direction: column; gap: 24px; }
+
+  .about-quote {
+    border-left: 2px solid var(--copper);
+    padding: 20px 28px;
+    background: var(--card);
+  }
+  .about-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .about-quote cite {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--copper);
+    font-style: normal;
+  }
+
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .feature-item {
+    background: var(--card);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .feature-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--copper);
+    flex-shrink: 0;
+  }
+  .feature-item span {
+    font-size: 13px;
+    color: rgba(245,240,232,0.8);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── MENU ─── */
+  .menu { border-top: 1px solid var(--border); }
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+  .menu-note {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 260px;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .menu-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .menu-tab {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 14px 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: relative;
+    transition: color 0.2s;
+  }
+  .menu-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 1px;
+    background: var(--copper);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .menu-tab.active { color: var(--cream); }
+  .menu-tab.active::after { transform: scaleX(1); }
+  .menu-tab:hover:not(.active) { color: rgba(245,240,232,0.6); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .menu-card {
+    background: var(--card);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: background 0.25s, transform 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,112,42,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .menu-card:hover { background: #1C1C1C; transform: translateY(-4px); }
+  .menu-card:hover::before { opacity: 1; }
+
+  .menu-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .menu-card-emoji {
+    font-size: 40px;
+    line-height: 1;
+  }
+  .menu-card-badge {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--copper);
+    background: rgba(200,112,42,0.12);
+    padding: 4px 10px;
+  }
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cream);
+  }
+  .menu-card-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+    flex: 1;
+  }
+  .menu-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .menu-card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--copper);
+  }
+  .menu-card-price span {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 2px;
+  }
+  .menu-card-weight {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── REVIEWS ─── */
+  .reviews { border-top: 1px solid var(--border); }
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+  .reviews-summary {
+    text-align: right;
+  }
+  .reviews-big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--copper);
+    line-height: 1;
+  }
+  .reviews-stars {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+    margin: 8px 0;
+  }
+  .star { color: var(--copper); font-size: 16px; }
+  .reviews-count { font-size: 13px; color: var(--muted); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .review-card {
+    background: var(--card);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .review-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--copper), #7A3A10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .reviewer-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+  .reviewer-date {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .review-stars { display: flex; gap: 2px; font-size: 12px; }
+  .review-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.65);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ─── INFO ─── */
+  .info {
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+  }
+  .info-block {
+    background: var(--card);
+    padding: 48px 40px;
+  }
+  .info-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    color: var(--copper);
+  }
+  .info-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+  .info-block p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .info-block a {
+    color: var(--copper);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .info-block a:hover { color: var(--copper2); }
+
+  .schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .schedule-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .schedule-day { color: rgba(245,240,232,0.5); }
+  .schedule-time { color: var(--cream); font-weight: 500; }
+  .schedule-today .schedule-day { color: var(--copper); font-weight: 500; }
+  .schedule-today .schedule-time { color: var(--copper); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+  }
+  .footer-logo span { color: var(--copper); }
+  .footer-copy { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
+  .footer-address { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.6; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: 0.3; transform: scaleY(0.8); transform-origin: top; }
+    50%      { opacity: 1;   transform: scaleY(1);   transform-origin: top; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 0 24px 64px; }
+    .hero-title { font-size: clamp(44px, 12vw, 80px); }
+    .hero-bottom { flex-direction: column; align-items: flex-start; }
+    .hero-meta { flex-direction: row; }
+    .about { grid-template-columns: 1fr; gap: 48px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .info { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-address { text-align: center; }
+    .menu-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .menu-note { text-align: left; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .reviews-summary { text-align: left; }
+    .reviews-stars { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Султан<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#info">Контакты</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rating-bg">5.0</div>
+
+  <p class="hero-tag">Минск · Уручье · С 2020 года</p>
+  <h1 class="hero-title">
+    Султан<br><em>Крафт</em>
+  </h1>
+
+  <div class="hero-bottom">
+    <div>
+      <p class="hero-desc">Настоящая шаурма ручной работы — свежие ингредиенты, щедрые порции, очередь как знак качества.</p>
+      <br>
+      <a href="#menu" class="hero-cta">
+        Смотреть меню
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5.0</div>
+        <div class="hero-stat-label">Рейтинг</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">373</div>
+        <div class="hero-stat-label">Оценки</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">до 22</div>
+        <div class="hero-stat-label">Работаем</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-line">
+    <span>Scroll</span>
+    <div class="scroll-line-bar"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <p class="section-eyebrow reveal">О заведении</p>
+    <h2 class="section-title reveal reveal-delay-1">Крафт —<br>это характер</h2>
+    <div class="section-divider reveal reveal-delay-2"></div>
+    <div class="about-text reveal reveal-delay-3">
+      <p>«Султан Крафт» — это место, куда возвращаются. Не потому что оно ближайшее, а потому что здесь готовят так, как принято у мастеров: без спешки, с уважением к каждому ингредиенту.</p>
+      <p>Мы не гонимся за франшизами и красивыми витринами. Очередь у наших окошек — лучшая реклама. Год за годом, шаурма за шаурмой.</p>
+      <p>Мексиканская, острая, с ананасами — в нашем меню найдётся вариант для каждого. Накопительные карточки для постоянных гостей.</p>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="about-quote reveal reveal-delay-2">
+      <p>«Лучшая шаурма с ананасами — она из Краснодара переехала, тоже показатель»</p>
+      <cite>— Александр С., постоянный гость с 2021 года</cite>
+    </div>
+    <div class="about-features reveal reveal-delay-3">
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span>Доставка еды</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span>Кофе с собой</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span>Накопительные карты</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span>Честная граммовка</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header">
+    <div>
+      <p class="section-eyebrow reveal">Меню</p>
+      <h2 class="section-title reveal reveal-delay-1">Всё —<br>ручной работы</h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+    </div>
+    <p class="menu-note reveal">Актуальные позиции и цены уточняются у заказчика. Ниже — предварительный макет.</p>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" onclick="setTab(this, 'shawarma')">Шаурма</button>
+    <button class="menu-tab" onclick="setTab(this, 'drinks')">Напитки</button>
+    <button class="menu-tab" onclick="setTab(this, 'extras')">Добавки</button>
+  </div>
+
+  <div id="tab-shawarma" class="menu-grid menu-tab-content">
+    <div class="menu-card reveal">
+      <div class="menu-card-top">
+        <div class="menu-card-emoji">🫔</div>
+        <div class="menu-card-badge">Хит</div>
+      </div>
+      <div class="menu-card-name">Классическая</div>
+      <div class="menu-card-desc">Куриное мясо, свежие овощи, фирменный соус, лаваш. Проверенная классика, с которой всё начиналось.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">5.50 <span>руб</span></div>
+        <div class="menu-card-weight">350 г</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <div class="menu-card-top">
+        <div class="menu-card-emoji">🌶️</div>
+        <div class="menu-card-badge">Острая</div>
+      </div>
+      <div class="menu-card-name">Мексиканская</div>
+      <div class="menu-card-desc">Острые специи, перец халапеньо, чили-соус для тех, кто любит с огоньком. Настоящий характер.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">6.00 <span>руб</span></div>
+        <div class="menu-card-weight">360 г</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <div class="menu-card-top">
+        <div class="menu-card-emoji">🍍</div>
+        <div class="menu-card-badge">Особая</div>
+      </div>
+      <div class="menu-card-name">С ананасами</div>
+      <div class="menu-card-desc">Сочетание мяса, нежного ананаса и кисло-сладкого соуса. Любимица постоянных гостей.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">6.50 <span>руб</span></div>
+        <div class="menu-card-weight">370 г</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-3">
+      <div class="menu-card-top">
+        <div class="menu-card-emoji">🥩</div>
+      </div>
+      <div class="menu-card-name">Большая</div>
+      <div class="menu-card-desc">Двойная порция мяса, двойное удовольствие. Для тех, кто не мелочится.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">8.50 <span>руб</span></div>
+        <div class="menu-card-weight">500 г</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-4">
+      <div class="menu-card-top">
+        <div class="menu-card-emoji">🫓</div>
+      </div>
+      <div class="menu-card-name">В пите</div>
+      <div class="menu-card-desc">Всё то же, но в мягкой пите. Другой формат, та же любовь к мясу и свежим ингредиентам.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">5.80 <span>руб</span></div>
+        <div class="menu-card-weight">320 г</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-5">
+      <div class="menu-card-top">
+        <div class="menu-card-emoji">🥗</div>
+        <div class="menu-card-badge">Новинка</div>
+      </div>
+      <div class="menu-card-name">Детская</div>
+      <div class="menu-card-desc">Нежная, без острого, специально для маленьких гурманов. Мягкий лаваш и любимые ингредиенты.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">4.20 <span>руб</span></div>
+        <div class="menu-card-weight">240 г</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-drinks" class="menu-grid menu-tab-content" style="display:none">
+    <div class="menu-card reveal">
+      <div class="menu-card-top"><div class="menu-card-emoji">☕</div></div>
+      <div class="menu-card-name">Кофе</div>
+      <div class="menu-card-desc">Эспрессо, американо, капучино — кофе с собой для тех, кто торопится.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">2.50 <span>руб</span></div>
+        <div class="menu-card-weight">200 мл</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <div class="menu-card-top"><div class="menu-card-emoji">🥤</div></div>
+      <div class="menu-card-name">Газировка</div>
+      <div class="menu-card-desc">Классические напитки в банке или бутылке. Холодные, освежающие.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">1.80 <span>руб</span></div>
+        <div class="menu-card-weight">330 мл</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <div class="menu-card-top"><div class="menu-card-emoji">💧</div></div>
+      <div class="menu-card-name">Вода</div>
+      <div class="menu-card-desc">Негазированная и газированная вода. Освежающий минимализм.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">1.20 <span>руб</span></div>
+        <div class="menu-card-weight">500 мл</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-extras" class="menu-grid menu-tab-content" style="display:none">
+    <div class="menu-card reveal">
+      <div class="menu-card-top"><div class="menu-card-emoji">🥫</div></div>
+      <div class="menu-card-name">Соус дополнительный</div>
+      <div class="menu-card-desc">Чесночный, острый, сырный — добавьте любимый соус к вашей шаурме.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">0.50 <span>руб</span></div>
+        <div class="menu-card-weight">50 г</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <div class="menu-card-top"><div class="menu-card-emoji">🧀</div></div>
+      <div class="menu-card-name">Двойной сыр</div>
+      <div class="menu-card-desc">Расплавленный сыр сверху — просто потому что можно.</div>
+      <div class="menu-card-footer">
+        <div class="menu-card-price">0.80 <span>руб</span></div>
+        <div class="menu-card-weight">30 г</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div>
+      <p class="section-eyebrow reveal">Отзывы</p>
+      <h2 class="section-title reveal reveal-delay-1">Говорят<br>гости</h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+    </div>
+    <div class="reviews-summary reveal">
+      <div class="reviews-big-num">5.0</div>
+      <div class="reviews-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="reviews-count">373 оценки на Яндекс Картах</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-top">
+        <div class="reviewer">
+          <div class="reviewer-avatar">А</div>
+          <div>
+            <div class="reviewer-name">Александр С.</div>
+            <div class="reviewer-date">Декабрь 2025</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">«Года 4 уже кушаю шаурму у этих замечательных людей. Показатель стабильности и конкурентоспособности — вокруг столько заведений, а очередь именно у Султана.»</p>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-top">
+        <div class="reviewer">
+          <div class="reviewer-avatar">М</div>
+          <div>
+            <div class="reviewer-name">Мария С.</div>
+            <div class="reviewer-date">Январь 2026</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">«Безумно вкусная шаурма! Всегда очень приветливый персонал и никогда не обманывают с граммовкой. Решили попробовать в других местах — были разочарованы и вернулись.»</p>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-top">
+        <div class="reviewer">
+          <div class="reviewer-avatar">О</div>
+          <div>
+            <div class="reviewer-name">Ольга</div>
+            <div class="reviewer-date">Март 2026</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">«Вчера тестировали первый раз, сегодня вернулись — и ещё не раз будем наслаждаться. Здесь можно попробовать самую вкусную мексиканскую и острую шаурму.»</p>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section style="padding: 0; border-top: 1px solid var(--border);" id="info">
+  <div class="info">
+    <div class="info-block reveal">
+      <div class="info-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+        </svg>
+      </div>
+      <h3>Адрес</h3>
+      <p>
+        просп. Независимости, 164<br>
+        Минск, Беларусь<br><br>
+        <a href="https://yandex.by/maps/org/sultan_kraft/195487696162/" target="_blank">Открыть на карте →</a>
+      </p>
+    </div>
+    <div class="info-block reveal reveal-delay-1">
+      <div class="info-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
+        </svg>
+      </div>
+      <h3>Режим работы</h3>
+      <div class="schedule">
+        <div class="schedule-row"><span class="schedule-day">Пн — Пт</span><span class="schedule-time">10:00 — 22:00</span></div>
+        <div class="schedule-row schedule-today"><span class="schedule-day">Сб — Вс</span><span class="schedule-time">10:00 — 22:00</span></div>
+      </div>
+    </div>
+    <div class="info-block reveal reveal-delay-2">
+      <div class="info-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/>
+        </svg>
+      </div>
+      <h3>Контакты</h3>
+      <p>
+        <a href="tel:+375447408341">+375 44 740-83-41</a><br><br>
+        Средний счёт: 5–10 бел. руб.<br>
+        Накопительные карточки для гостей
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Султан<span>.</span></div>
+  <div class="footer-copy">© 2026 Султан Крафт</div>
+  <div class="footer-address">просп. Независимости, 164<br>Минск, Беларусь</div>
+</footer>
+
+<script>
+  // NAV scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Menu tabs
+  function setTab(btn, tabId) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-tab-content').forEach(c => c.style.display = 'none');
+    const tab = document.getElementById('tab-' + tabId);
+    tab.style.display = 'grid';
+    tab.querySelectorAll('.reveal').forEach(el => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), 50);
+    });
+  }
+
+  // Reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
+</script>
+</body>
+</html>
